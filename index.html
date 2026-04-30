@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBI 피드백 역량 평가 리포트 (샘플)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box }
+        body {
+            font-family: 'Malgun Gothic', '맑은 고딕', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0f0d; color: #e8f0ec; line-height: 1.6;
+            max-width: 210mm; min-height: 297mm; margin: 20px auto; padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3)
+        }
+        .report-container { margin: 0 auto }
+
+        .report-section { margin-bottom: 40px; animation: fadeIn .5s ease }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
+        .section-title {
+            font-size: 22px; font-weight: 700; color: #f1f5f1;
+            margin-bottom: 20px; padding-bottom: 10px;
+            border-bottom: 1px solid rgba(32, 201, 151, .2)
+        }
+
+        /* 커버 */
+        .cover-section { text-align: center; padding: 40px 0 }
+        .cover-badge {
+            display: inline-block; padding: 4px 16px;
+            border: 1px solid rgba(32, 201, 151, .4); border-radius: 20px;
+            color: #20c997; font-size: 11px; font-weight: 600;
+            letter-spacing: 3px; margin-bottom: 16px
+        }
+        .report-title {
+            font-size: 32px; font-weight: 800; color: #f1f5f1; margin-bottom: 24px
+        }
+        .cover-meta {
+            display: flex; justify-content: center; gap: 32px;
+            margin-bottom: 32px; flex-wrap: wrap
+        }
+        .meta-item { text-align: center }
+        .meta-label {
+            display: block; font-size: 11px; color: #64937a;
+            text-transform: uppercase; letter-spacing: 1px
+        }
+        .meta-value {
+            display: block; font-size: 15px; color: #e2f0e8;
+            font-weight: 600; margin-top: 4px
+        }
+
+        /* 등급 */
+        .grade-display { margin-top: 20px }
+        .grade-circle {
+            width: 120px; height: 120px; border-radius: 50%;
+            border: 3px solid #20c997;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 0 auto 12px; background: rgba(32, 201, 151, .08)
+        }
+        .grade-letter { font-size: 42px; font-weight: 900; color: #20c997; line-height: 1 }
+        .grade-score { font-size: 14px; color: #94a3b8 }
+        .grade-desc { font-size: 14px; color: #94a3b8 }
+        .grade-A .grade-circle { border-color: #20c997; background: rgba(32, 201, 151, .08) }
+        .grade-A .grade-letter { color: #38d9a9 }
+
+        /* SBI 파이프라인 */
+        .sbi-pipeline-report {
+            display: flex; justify-content: center; gap: 8px;
+            margin-bottom: 24px; flex-wrap: wrap
+        }
+        .sbi-pipe-item {
+            text-align: center; padding: 16px 20px; border-radius: 12px;
+            border: 1px solid rgba(32, 201, 151, .15);
+            background: rgba(20, 30, 25, .6); min-width: 160px
+        }
+        .sbi-pipe-letter { font-size: 28px; font-weight: 900; line-height: 1; margin-bottom: 4px }
+        .sbi-pipe-name { font-size: 12px; color: #94a3b8; margin-bottom: 6px }
+        .sbi-pipe-status {
+            display: inline-block; padding: 2px 10px; border-radius: 10px;
+            font-size: 11px; font-weight: 600
+        }
+        .sbi-pipe-score { font-size: 18px; font-weight: 700; margin-top: 4px }
+        .sbi-pipe-arrow { font-size: 20px; color: #0ca678; align-self: center; margin-top: 10px }
+
+        .status-충실 { background: rgba(32, 201, 151, .15); color: #20c997 }
+        .status-부분 { background: rgba(245, 158, 11, .15); color: #fbbf24 }
+        .status-누락 { background: rgba(239, 68, 68, .15); color: #f87171 }
+
+        .pipe-충실 { border-color: rgba(32, 201, 151, .3) }
+        .pipe-충실 .sbi-pipe-letter { color: #20c997 }
+        .pipe-부분 { border-color: rgba(245, 158, 11, .3) }
+        .pipe-부분 .sbi-pipe-letter { color: #fbbf24 }
+        .pipe-누락 { border-color: rgba(239, 68, 68, .3) }
+        .pipe-누락 .sbi-pipe-letter { color: #f87171 }
+
+        /* 요약 */
+        .summary-card {
+            background: rgba(20, 30, 25, .6); border: 1px solid rgba(32, 201, 151, .15);
+            border-radius: 12px; padding: 20px 24px; margin-bottom: 24px
+        }
+        .summary-card p { font-size: 14px; color: #cbd5e1; line-height: 1.8 }
+
+        /* 역량 바 */
+        .comm-bars { display: flex; flex-direction: column; gap: 12px }
+        .comm-bar-item { background: rgba(20, 30, 25, .4); border-radius: 10px; padding: 14px 18px }
+        .comm-bar-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px
+        }
+        .comm-bar-label { font-size: 13px; font-weight: 600; color: #e2f0e8 }
+        .comm-bar-score { font-size: 13px; color: #94a3b8 }
+        .comm-bar-track {
+            width: 100%; height: 6px; background: rgba(32, 201, 151, .1);
+            border-radius: 3px; overflow: hidden; margin-bottom: 6px
+        }
+        .comm-bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+        .comm-bar-comment { font-size: 12px; color: #64937a }
+        .bar-high .comm-bar-fill { background: linear-gradient(90deg, #20c997, #38d9a9) }
+        .bar-mid .comm-bar-fill { background: linear-gradient(90deg, #f59e0b, #fbbf24) }
+        .bar-low .comm-bar-fill { background: linear-gradient(90deg, #ef4444, #f87171) }
+
+        /* 분석 카드 */
+        .analysis-cards { display: flex; flex-direction: column; gap: 16px }
+        .analysis-card {
+            background: rgba(20, 30, 25, .6); border: 1px solid rgba(32, 201, 151, .15);
+            border-radius: 14px; padding: 24px
+        }
+        .analysis-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px }
+        .analysis-letter {
+            font-size: 28px; font-weight: 900;
+            width: 48px; height: 48px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 12px; background: rgba(32, 201, 151, .1);
+            border: 1px solid rgba(32, 201, 151, .3); color: #20c997
+        }
+        .analysis-info { flex: 1 }
+        .analysis-name { font-size: 16px; font-weight: 700; color: #e2f0e8 }
+        .analysis-status-score { font-size: 13px; color: #94a3b8; margin-top: 2px }
+        .analysis-block { margin-bottom: 14px }
+        .analysis-block-title {
+            font-size: 11px; color: #64937a;
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px
+        }
+        .analysis-block-content { font-size: 13px; color: #cbd5e1; line-height: 1.7 }
+        .analysis-transcript {
+            background: rgba(10, 15, 12, .4); border-left: 3px solid #20c997;
+            padding: 12px 16px; border-radius: 0 8px 8px 0;
+            font-size: 13px; color: #94a3b8; line-height: 1.7; white-space: pre-wrap
+        }
+        .analysis-model {
+            background: rgba(32, 201, 151, .06); border-left: 3px solid #20c997;
+            padding: 12px 16px; border-radius: 0 8px 8px 0;
+            font-size: 13px; color: #63e6be; line-height: 1.7
+        }
+
+        /* 숨겨진 포인트 */
+        .bonus-desc { font-size: 13px; color: #94a3b8; margin-bottom: 16px }
+        .bonus-cards { display: flex; flex-direction: column; gap: 12px }
+        .bonus-card {
+            display: flex; align-items: center; gap: 16px;
+            background: rgba(20, 30, 25, .6); border: 1px solid rgba(32, 201, 151, .15);
+            border-radius: 12px; padding: 16px 20px
+        }
+        .bonus-card.achieved { border-color: rgba(32, 201, 151, .3); background: rgba(32, 201, 151, .04) }
+        .bonus-card.missed { border-color: rgba(100, 116, 139, .2); opacity: .7 }
+        .bonus-icon {
+            font-size: 28px; flex-shrink: 0; width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center; border-radius: 10px
+        }
+        .bonus-card.achieved .bonus-icon { background: rgba(32, 201, 151, .12) }
+        .bonus-card.missed .bonus-icon { background: rgba(100, 116, 139, .1) }
+        .bonus-info { flex: 1 }
+        .bonus-label { font-size: 14px; font-weight: 700; color: #e2f0e8; margin-bottom: 2px }
+        .bonus-card.achieved .bonus-label { color: #20c997 }
+        .bonus-evidence { font-size: 12px; color: #94a3b8; line-height: 1.5 }
+        .bonus-score { flex-shrink: 0; font-size: 16px; font-weight: 700; padding: 4px 12px; border-radius: 8px }
+        .bonus-card.achieved .bonus-score { color: #20c997; background: rgba(32, 201, 151, .1) }
+        .bonus-card.missed .bonus-score { color: #64748b; background: rgba(100, 116, 139, .1) }
+
+        /* 주요 순간 */
+        .moments-list { display: flex; flex-direction: column; gap: 16px }
+        .moment-card {
+            background: rgba(20, 30, 25, .6); border: 1px solid rgba(32, 201, 151, .15);
+            border-radius: 14px; padding: 20px 24px
+        }
+        .moment-title { font-size: 15px; font-weight: 700; color: #e2f0e8; margin-bottom: 10px }
+        .moment-transcript {
+            background: rgba(10, 15, 12, .4); border-left: 3px solid #20c997;
+            padding: 10px 14px; border-radius: 0 8px 8px 0;
+            font-size: 13px; color: #94a3b8; line-height: 1.7;
+            margin-bottom: 12px; white-space: pre-wrap
+        }
+        .moment-feedback { display: flex; gap: 16px; flex-wrap: wrap }
+        .feedback-plus, .feedback-minus { flex: 1; min-width: 200px }
+        .feedback-plus h4 { color: #20c997; font-size: 12px; margin-bottom: 6px }
+        .feedback-minus h4 { color: #f87171; font-size: 12px; margin-bottom: 6px }
+        .feedback-item {
+            font-size: 12px; color: #94a3b8; padding: 4px 0 4px 14px; position: relative
+        }
+        .feedback-item::before {
+            content: ''; position: absolute; left: 0; top: 10px;
+            width: 6px; height: 6px; border-radius: 50%
+        }
+        .feedback-plus .feedback-item::before { background: #20c997 }
+        .feedback-minus .feedback-item::before { background: #f87171 }
+
+        /* 다음 스텝 */
+        .priority-card {
+            background: rgba(32, 201, 151, .06); border: 1px solid rgba(32, 201, 151, .2);
+            border-radius: 14px; padding: 20px 24px; margin-bottom: 16px
+        }
+        .priority-title { font-size: 16px; font-weight: 700; color: #20c997; margin-bottom: 8px }
+        .priority-desc { font-size: 13px; color: #cbd5e1; line-height: 1.7 }
+        .recommendation-table {
+            border-radius: 12px; overflow: hidden; border: 1px solid rgba(32, 201, 151, .15)
+        }
+        .rec-table { width: 100%; border-collapse: collapse }
+        .rec-table th {
+            background: rgba(20, 30, 25, .8); padding: 12px 16px;
+            font-size: 12px; color: #64937a;
+            text-align: left; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 1px
+        }
+        .rec-table td {
+            padding: 14px 16px; font-size: 13px; color: #cbd5e1;
+            border-top: 1px solid rgba(32, 201, 151, .08); background: rgba(20, 30, 25, .4)
+        }
+
+        /* 배운점 */
+        .reflection-card {
+            background: rgba(20, 30, 25, .6); border: 1px solid rgba(32, 201, 151, .15);
+            border-radius: 14px; padding: 24px
+        }
+        .reflection-prompt { font-size: 14px; color: #94a3b8; margin-bottom: 14px }
+        .reflection-card textarea {
+            width: 100%; background: rgba(10, 15, 12, .5);
+            border: 1px solid rgba(32, 201, 151, .2); border-radius: 10px;
+            padding: 14px; color: #e2f0e8; font-size: 14px;
+            font-family: inherit; resize: vertical; outline: none; line-height: 1.7
+        }
+        .reflection-card textarea:focus { border-color: #20c997 }
+
+        /* 제출 */
+        .submit-area {
+            text-align: center; margin: 40px 0 20px; padding: 24px;
+            border: 1px solid rgba(32, 201, 151, .2); border-radius: 14px;
+            background: rgba(32, 201, 151, .04)
+        }
+        .submit-desc { font-size: 13px; color: #94a3b8; margin-bottom: 14px }
+        .btn-submit {
+            padding: 14px 48px;
+            background: linear-gradient(135deg, #20c997, #0ca678);
+            color: #fff; border: none; border-radius: 12px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: all .3s ease
+        }
+        .retry-btn {
+            padding: 14px 40px;
+            background: linear-gradient(135deg, #20c997, #0ca678);
+            color: #fff; border: none; border-radius: 12px;
+            font-size: .95rem; font-weight: 700; cursor: pointer;
+            font-family: inherit; transition: all .3s ease
+        }
+        .retry-btn:hover, .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(32, 201, 151, .4)
+        }
+
+        /* PDF 저장 고정 버튼 */
+        .btn-pdf-fixed {
+            position: fixed; top: 16px; right: 16px; z-index: 9999;
+            padding: 8px 20px; background: rgba(32, 201, 151, .9);
+            color: #fff; border: none; border-radius: 8px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            backdrop-filter: blur(8px); transition: all .3s ease;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, .3)
+        }
+        .btn-pdf-fixed:hover { background: #20c997; box-shadow: 0 4px 20px rgba(32, 201, 151, .5) }
+
+        /* 푸터 */
+        .report-footer {
+            text-align: center; padding: 32px 0 16px;
+            border-top: 1px solid rgba(32, 201, 151, .1); margin-top: 40px
+        }
+        .report-footer p { font-size: 12px; color: #475569 }
+        .footer-id { font-size: 10px; color: #334155; margin-top: 4px }
+
+        @media (max-width:768px) {
+            .report-container { padding: 12px }
+            .report-title { font-size: 24px }
+            .cover-meta { flex-direction: column; gap: 12px }
+            .sbi-pipeline-report { flex-direction: column; align-items: center }
+            .moment-feedback { flex-direction: column }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="btn-pdf-fixed" onclick="window.print()">PDF 저장</button>
+    <div class="report-container">
+        <div class="report-body">
+
+            <!-- ===== 1. 커버 ===== -->
+            <section class="report-section cover-section">
+                <div class="cover-badge">SBI FEEDBACK REPORT</div>
+                <h1 class="report-title">피드백 역량 평가 리포트</h1>
+                <div class="cover-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">학습자</span>
+                        <span class="meta-value">김민수</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">시나리오</span>
+                        <span class="meta-value">반복적 마감 지연 팀원 면담</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">모드</span>
+                        <span class="meta-value">실전</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">평가일</span>
+                        <span class="meta-value">2026.04.27</span>
+                    </div>
+                </div>
+                <div class="grade-display grade-A">
+                    <div class="grade-circle">
+                        <span class="grade-letter">A</span>
+                        <span class="grade-score">82점</span>
+                    </div>
+                    <p class="grade-desc">SBI 3요소를 안정적으로 적용하며 상대방의 자기 인식을 끌어낸 우수한 피드백입니다.</p>
+                </div>
+            </section>
+
+            <!-- ===== 2. 한눈에 보기 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">한눈에 보기</h2>
+
+                <div class="sbi-pipeline-report">
+                    <div class="sbi-pipe-item pipe-충실">
+                        <div class="sbi-pipe-letter">S</div>
+                        <div class="sbi-pipe-name">Situation (상황 설명)</div>
+                        <div class="sbi-pipe-status status-충실">충실</div>
+                        <div class="sbi-pipe-score">13/15</div>
+                    </div>
+                    <div class="sbi-pipe-arrow">→</div>
+                    <div class="sbi-pipe-item pipe-충실">
+                        <div class="sbi-pipe-letter">B</div>
+                        <div class="sbi-pipe-name">Behavior (행동 관찰)</div>
+                        <div class="sbi-pipe-status status-충실">충실</div>
+                        <div class="sbi-pipe-score">14/15</div>
+                    </div>
+                    <div class="sbi-pipe-arrow">→</div>
+                    <div class="sbi-pipe-item pipe-부분">
+                        <div class="sbi-pipe-letter">I</div>
+                        <div class="sbi-pipe-name">Impact (영향 설명)</div>
+                        <div class="sbi-pipe-status status-부분">부분</div>
+                        <div class="sbi-pipe-score">9/15</div>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <p>상황(Situation)과 행동(Behavior)을 구체적인 시점·장면으로 짚어주신 점이 인상적이었습니다. 특히 "지난 화요일 스프린트 리뷰에서"처럼 시간을 명확히 한 도입이 상대방의 방어를 줄였습니다. 다만 영향(Impact) 부분에서 "팀에 부담"이라는 일반적 표현에 머무른 것이 아쉽습니다. 구체적으로 누가, 어떻게, 얼마나 영향을 받았는지 짚었다면 상대방이 자신의 행동을 더 깊게 인식할 수 있었을 것입니다.</p>
+                </div>
+
+                <div class="comm-bars">
+                    <div class="comm-bar-item bar-high">
+                        <div class="comm-bar-header">
+                            <span class="comm-bar-label">구체성 (Specificity)</span>
+                            <span class="comm-bar-score">17 / 20</span>
+                        </div>
+                        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:85%"></div></div>
+                        <div class="comm-bar-comment">시점·장면을 명확히 짚는 능력이 뛰어납니다.</div>
+                    </div>
+                    <div class="comm-bar-item bar-high">
+                        <div class="comm-bar-header">
+                            <span class="comm-bar-label">비판단성 (Non-judgmental)</span>
+                            <span class="comm-bar-score">16 / 20</span>
+                        </div>
+                        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:80%"></div></div>
+                        <div class="comm-bar-comment">"항상", "또" 같은 일반화 표현 없이 사실 위주로 진행했습니다.</div>
+                    </div>
+                    <div class="comm-bar-item bar-mid">
+                        <div class="comm-bar-header">
+                            <span class="comm-bar-label">영향 명료화 (Impact Clarity)</span>
+                            <span class="comm-bar-score">12 / 20</span>
+                        </div>
+                        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:60%"></div></div>
+                        <div class="comm-bar-comment">영향이 추상적입니다. 누구에게, 어떤 결과가 발생했는지 보강이 필요합니다.</div>
+                    </div>
+                    <div class="comm-bar-item bar-high">
+                        <div class="comm-bar-header">
+                            <span class="comm-bar-label">경청 및 공감</span>
+                            <span class="comm-bar-score">15 / 20</span>
+                        </div>
+                        <div class="comm-bar-track"><div class="comm-bar-fill" style="width:75%"></div></div>
+                        <div class="comm-bar-comment">상대방의 답변에 충분히 응답하며 대화를 유지했습니다.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== 3. SBI 요소별 분석 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">SBI 요소별 분석</h2>
+                <div class="analysis-cards">
+
+                    <!-- S -->
+                    <div class="analysis-card">
+                        <div class="analysis-header">
+                            <div class="analysis-letter">S</div>
+                            <div class="analysis-info">
+                                <div class="analysis-name">Situation — 상황 설명</div>
+                                <div class="analysis-status-score">
+                                    <span class="sbi-pipe-status status-충실">충실</span> 13/15점
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">관찰된 행동</div>
+                            <div class="analysis-block-content">대화 도입에서 특정 회의(스프린트 리뷰)와 시점(지난 화요일)을 명확히 언급했습니다. 모호한 "요즘"이나 "최근에"가 아니라 구체적인 회의명을 짚어준 것이 효과적이었습니다.</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">대화 발췌</div>
+                            <div class="analysis-transcript">"민지님, 지난 화요일 스프린트 리뷰 때 상황에 대해 잠깐 얘기 나누고 싶어요. 그때 정리했던 이슈가 있어서요."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">이렇게 말해보세요</div>
+                            <div class="analysis-model">"지난 화요일 오전 스프린트 리뷰에서, 결제 모듈 일정을 공유하는 자리였잖아요. 그 회의 중간 부분에 대해 같이 얘기해보고 싶어요."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">피드백</div>
+                            <div class="analysis-block-content">상황의 시점이 명확합니다. 추가로 회의 안건이나 맥락(어떤 의사결정 자리였는지)을 한 줄 보강하면 상대방이 더 빠르게 같은 그림을 떠올릴 수 있습니다.</div>
+                        </div>
+                    </div>
+
+                    <!-- B -->
+                    <div class="analysis-card">
+                        <div class="analysis-header">
+                            <div class="analysis-letter">B</div>
+                            <div class="analysis-info">
+                                <div class="analysis-name">Behavior — 행동 관찰</div>
+                                <div class="analysis-status-score">
+                                    <span class="sbi-pipe-status status-충실">충실</span> 14/15점
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">관찰된 행동</div>
+                            <div class="analysis-block-content">관찰 가능한 사실 중심으로 행동을 묘사했습니다. "성의 없다", "태도가 별로다" 같은 해석적 표현 없이, 구체적 행동(마감 3일 초과, 사전 공유 부재)을 짚어준 것이 우수합니다.</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">대화 발췌</div>
+                            <div class="analysis-transcript">"원래 약속했던 마감일이 24일이었는데 27일에 PR이 올라왔고, 그 사이에 지연될 거라는 공유는 없었어요."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">이렇게 말해보세요</div>
+                            <div class="analysis-model">"24일까지로 합의했던 결제 모듈 PR이 27일 오후에 올라왔어요. 그 3일 동안 상태 업데이트나 지연 공유는 받지 못했고요. 제가 본 사실은 이 두 가지예요."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">피드백</div>
+                            <div class="analysis-block-content">매우 잘하셨습니다. 행동을 사실 위주로 분리해서 전달한 점이 돋보입니다. 다만 사실을 짚은 후 "제가 본 사실은 이거예요"라고 한 줄 정리해주면 상대방이 듣고 반박이 아닌 확인 모드로 전환합니다.</div>
+                        </div>
+                    </div>
+
+                    <!-- I -->
+                    <div class="analysis-card">
+                        <div class="analysis-header">
+                            <div class="analysis-letter">I</div>
+                            <div class="analysis-info">
+                                <div class="analysis-name">Impact — 영향 설명</div>
+                                <div class="analysis-status-score">
+                                    <span class="sbi-pipe-status status-부분">부분</span> 9/15점
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">관찰된 행동</div>
+                            <div class="analysis-block-content">영향을 언급은 했으나 "팀에 부담", "QA가 빡빡해진다" 정도로 표현이 일반적입니다. 영향의 주체(누가)와 결과(무엇이 어떻게)가 구체화되지 않았습니다.</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">대화 발췌</div>
+                            <div class="analysis-transcript">"이게 좀 반복되니까 팀에 부담이 가는 것 같아서요... QA도 일정이 빡빡해지고."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">이렇게 말해보세요</div>
+                            <div class="analysis-model">"이 일정이 밀리면서 QA의 박지영님이 주말에 검증을 추가로 진행해야 했고, 다음 스프린트에서 결제 모듈을 다른 팀원이 더 들여다봐야 하는 상황이 생겼어요. 저도 일정 조율에 30분씩 두 번 추가로 시간을 썼습니다."</div>
+                        </div>
+                        <div class="analysis-block">
+                            <div class="analysis-block-title">피드백</div>
+                            <div class="analysis-block-content">SBI에서 가장 어려운 부분이지만, 이 부분이 약하면 피드백이 "잔소리"로 느껴집니다. 영향을 (1) 누구에게 (2) 어떤 형태로 (3) 어느 정도 발생했는지 3단계로 풀어주세요. 정성적 영향(불안, 신뢰)도 함께 짚으면 더 깊이 있어집니다.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ===== 4. 숨겨진 포인트 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">숨겨진 포인트</h2>
+                <p class="bonus-desc">실습 중 자발적으로 보여준 고급 피드백 스킬에 대한 보너스 평가입니다.</p>
+                <div class="bonus-cards">
+
+                    <div class="bonus-card achieved">
+                        <div class="bonus-icon">✅</div>
+                        <div class="bonus-info">
+                            <div class="bonus-label">의도(Intent) 사전 공유</div>
+                            <div class="bonus-evidence">"민지님이 잘 되길 바라서 얘기하는 거예요"라고 의도를 명확히 표현하여 상대방의 방어를 낮췄습니다.</div>
+                        </div>
+                        <div class="bonus-score">+5/5</div>
+                    </div>
+
+                    <div class="bonus-card achieved">
+                        <div class="bonus-icon">✅</div>
+                        <div class="bonus-info">
+                            <div class="bonus-label">상대방 상황 확인 (Context Check)</div>
+                            <div class="bonus-evidence">"제가 모르는 어려움이 있었나요?"라고 물어 상대방이 자신의 사정을 설명할 공간을 만들어주었습니다.</div>
+                        </div>
+                        <div class="bonus-score">+4/5</div>
+                    </div>
+
+                    <div class="bonus-card missed">
+                        <div class="bonus-icon">⬜</div>
+                        <div class="bonus-info">
+                            <div class="bonus-label">행동 변화 합의 (Forward Commitment)</div>
+                            <div class="bonus-evidence">대화는 잘 마무리되었으나 "다음에는 어떻게 해보자"는 구체적 합의 없이 끝났습니다.</div>
+                        </div>
+                        <div class="bonus-score">+0/5</div>
+                    </div>
+
+                    <div class="bonus-card achieved">
+                        <div class="bonus-icon">✅</div>
+                        <div class="bonus-info">
+                            <div class="bonus-label">긍정적 마무리 (Positive Close)</div>
+                            <div class="bonus-evidence">"오늘 솔직하게 얘기해줘서 고마워요"로 신뢰 관계를 보존하며 마쳤습니다.</div>
+                        </div>
+                        <div class="bonus-score">+3/5</div>
+                    </div>
+
+                </div>
+                <div style="text-align:right;margin-top:8px;font-size:13px;color:#94a3b8">
+                    보너스 합계: <strong style="color:#20c997">+12</strong> / 20점
+                </div>
+            </section>
+
+            <!-- ===== 5. 주요 순간 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">주요 순간</h2>
+                <div class="moments-list">
+
+                    <div class="moment-card">
+                        <div class="moment-title">#1 대화 도입 — 안전한 분위기 조성</div>
+                        <div class="moment-transcript">민수: "민지님, 잠깐 얘기 좀 할 수 있을까요? 평가 자리는 아니고, 지난 스프린트에서 본 부분 같이 짚어보고 싶어서요."
+민지: "네, 괜찮아요. 무슨 일 있어요?"</div>
+                        <div class="moment-feedback">
+                            <div class="feedback-plus">
+                                <h4>잘한 점</h4>
+                                <div class="feedback-item">"평가 자리가 아니다"라고 메타 메시지를 명확히 전달</div>
+                                <div class="feedback-item">자연스러운 톤으로 상대방 부담 최소화</div>
+                            </div>
+                            <div class="feedback-minus">
+                                <h4>아쉬운 점</h4>
+                                <div class="feedback-item">대화 소요 시간(예: 10분)을 미리 공유했다면 더 좋았을 것</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="moment-card">
+                        <div class="moment-title">#2 핵심 행동 짚기 — 사실 vs 해석 구분</div>
+                        <div class="moment-transcript">민수: "사실관계만 먼저 짚을게요. 24일 마감으로 합의했던 PR이 27일에 올라왔고, 중간에 지연 공유는 없었어요. 이게 제가 본 부분이에요."
+민지: "아... 그건 맞아요. 죄송해요."</div>
+                        <div class="moment-feedback">
+                            <div class="feedback-plus">
+                                <h4>잘한 점</h4>
+                                <div class="feedback-item">"사실관계만 짚는다"고 선언하여 방어 모드를 차단</div>
+                                <div class="feedback-item">날짜와 사건을 정확히 인용하여 반박의 여지를 없앰</div>
+                            </div>
+                            <div class="feedback-minus">
+                                <h4>아쉬운 점</h4>
+                                <div class="feedback-item">상대방이 "죄송해요"로 사과 모드에 진입했을 때 곧바로 다음 주제로 넘어가지 않고 짧게 멈춰주면 좋았음</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="moment-card">
+                        <div class="moment-title">#3 영향 설명 — 일반화에 머문 지점</div>
+                        <div class="moment-transcript">민수: "이게 좀 반복되니까 팀에도 부담이 되는 것 같아서요. QA도 빡빡해지고."
+민지: "그렇죠. 음... 죄송합니다."</div>
+                        <div class="moment-feedback">
+                            <div class="feedback-plus">
+                                <h4>잘한 점</h4>
+                                <div class="feedback-item">영향을 언급한 것 자체는 SBI 흐름을 살림</div>
+                            </div>
+                            <div class="feedback-minus">
+                                <h4>아쉬운 점</h4>
+                                <div class="feedback-item">"팀에 부담"이 추상적 — 누구에게, 어떤 결과가 났는지 구체화 필요</div>
+                                <div class="feedback-item">상대방이 또 "죄송하다"로 끝났는데, 이 시점에서 영향을 더 짚으면 자기 인식이 깊어짐</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ===== 6. 다음 스텝 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">다음 스텝</h2>
+                <div class="priority-card">
+                    <div class="priority-title">최우선 개선 영역: Impact의 3단 구조화</div>
+                    <div class="priority-desc">SBI 중 S(상황)와 B(행동)는 이미 안정적입니다. 다음 도전 과제는 Impact를 "(1) 누구에게 (2) 어떤 형태로 (3) 어느 정도" 3단으로 풀어내는 연습입니다. 이 부분이 명확해지면 피드백이 단순 지적이 아닌, 행동 변화로 이어지는 대화가 됩니다.</div>
+                </div>
+                <div class="recommendation-table">
+                    <table class="rec-table">
+                        <thead>
+                            <tr>
+                                <th>모듈</th>
+                                <th>내용</th>
+                                <th>기대 효과</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Impact 3단 작성 워크북</td>
+                                <td>실제 본인 팀 사례 5개를 골라 (대상-형태-정도) 3단으로 영향을 적어보는 자가 실습</td>
+                                <td>영향 표현이 추상에서 구체로 전환됨</td>
+                            </tr>
+                            <tr>
+                                <td>"미러링" 후속 질문 훈련</td>
+                                <td>상대방이 "죄송하다"로 닫으려 할 때, 멈춤 + "어떻게 보세요?" 한 문장 연습</td>
+                                <td>상대방의 자기 인식 깊이 강화</td>
+                            </tr>
+                            <tr>
+                                <td>Forward Commitment 마무리 연습</td>
+                                <td>모든 피드백 대화 끝에 "다음 스프린트에서 어떻게 해볼까요?"를 정형화하여 추가</td>
+                                <td>피드백이 행동 변화로 연결되는 비율 상승</td>
+                            </tr>
+                            <tr>
+                                <td>1:1 코칭 — 정성적 영향 표현</td>
+                                <td>"신뢰", "예측 가능성", "안전감" 같은 정성적 영향을 SBI에 녹이는 1회 코칭 세션</td>
+                                <td>영향 설명이 한 단계 깊어짐</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== 7. 배운점 ===== -->
+            <section class="report-section">
+                <h2 class="section-title">배운점 기록</h2>
+                <div class="reflection-card">
+                    <p class="reflection-prompt">이번 실습에서 배운 점과 실무에 적용할 점을 기록하세요.</p>
+                    <textarea rows="5" placeholder="예: 모호하게 '요즘 좀 그래'라고 하기보다, 구체적 상황과 행동을 먼저 짚어주면 팀원의 방어가 훨씬 줄어든다는 걸 체감했다."></textarea>
+                </div>
+            </section>
+
+            <!-- 제출 -->
+            <div class="submit-area">
+                <p class="submit-desc">배운점 작성과 PDF 저장을 완료한 후 제출해주세요.</p>
+                <button class="btn-submit">실습 완료 및 제출</button>
+            </div>
+
+            <div style="text-align:center;padding:20px 0 40px;">
+                <button class="retry-btn">다시 하러 가기</button>
+            </div>
+
+            <footer class="report-footer">
+                <p>AI Roleplay Simulation — SBI Feedback Assessment</p>
+                <p class="footer-id">Report ID: SBI-2026-0427-A8K2M</p>
+            </footer>
+
+        </div>
+    </div>
+</body>
+
+</html>
